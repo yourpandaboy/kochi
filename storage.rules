@@ -1,0 +1,32 @@
+rules_version = '2';
+
+// Craft rules based on data in your Firestore database
+// allow write: if firestore.get(
+//    /databases/(default)/documents/users/$(request.auth.uid)).data.isAdmin;
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    match /profile_images/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /vendor_logos/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /vendor_products/{uid}/{fileName} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

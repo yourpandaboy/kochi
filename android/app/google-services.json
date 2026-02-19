@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1038972234922",
+    "project_id": "kochi-1",
+    "storage_bucket": "kochi-1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1038972234922:android:ae666283b320682dc8f4d3",
+        "android_client_info": {
+          "package_name": "com.example.kochi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3HzbFE5iDPVutHB5x-wPvsogqZfwk31o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

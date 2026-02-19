@@ -1,0 +1,49 @@
+query AllUsers @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  users {
+    id
+    displayName
+    userType
+    createdAt
+  }
+}
+
+query VendorProfileByUser($userId: UUID!) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  vendorProfiles(where: {userId: {eq: $userId}}) {
+    id
+    name
+    cuisineType
+    description
+    phoneNumber
+    websiteUrl
+    instagramHandle
+    user {
+      displayName
+      email
+    }
+  }
+}
+
+mutation CreateUser($displayName: String!, $userType: String!, $email: String, $photoUrl: String, $bio: String) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  user_insert(data: {
+    id_expr: "auth.uid",
+    displayName: $displayName,
+    userType: $userType,
+    email: $email,
+    photoUrl: $photoUrl,
+    bio: $bio,
+    createdAt_expr: "request.time"
+  })
+}
+
+mutation CreateVendorProfile($name: String!, $cuisineType: String!, $description: String!, $phoneNumber: String, $websiteUrl: String, $instagramHandle: String) @auth(level: USER, insecureReason: "This operation is safe to expose to all logged in users.") {
+  vendorProfile_insert(data: {
+    userId_expr: "auth.uid",
+    name: $name,
+    cuisineType: $cuisineType,
+    description: $description,
+    phoneNumber: $phoneNumber,
+    websiteUrl: $websiteUrl,
+    instagramHandle: $instagramHandle,
+    createdAt_expr: "request.time"
+  })
+}

@@ -1,0 +1,59 @@
+mutation CreateSeedData @transaction @auth(level: USER, insecureReason: "This is seed data. It's safe to expose to all logged in users.") {
+  user1: user_insert(data: {
+    id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+    bio: "Passionate chef with a love for local ingredients.",
+    createdAt: "2024-01-01T10:00:00Z",
+    displayName: "Chef Tony",
+    email: "chef.tony@example.com",
+    photoUrl: "https://example.com/cheftony.jpg",
+    userType: "vendor"
+  })
+  user2: user_insert(data: {
+    id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12",
+    bio: "Food blogger and critic.",
+    createdAt: "2024-01-05T11:30:00Z",
+    displayName: "Foodie Emma",
+    email: "emma.eats@example.com",
+    photoUrl: "https://example.com/emmaeats.jpg",
+    userType: "customer"
+  })
+  vendorProfile1: vendorProfile_insert(data: {
+    id: "b1cde001-1d1e-4f2a-8b3c-7cc0a001a111",
+    userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+    createdAt: "2024-01-02T12:00:00Z",
+    cuisineType: "Italian",
+    description: "Authentic Italian cuisine made with fresh, locally sourced ingredients.",
+    instagramHandle: "@cheftonykitchen",
+    name: "Tony's Trattoria",
+    phoneNumber: "555-123-4567",
+    websiteUrl: "https://tonystrattoria.com"
+  })
+  vendorLocation1: vendorLocation_insert(data: {
+    id: "c2def111-2e2f-4a3b-9c4d-8dd1b111b222",
+    vendorProfileId: "b1cde001-1d1e-4f2a-8b3c-7cc0a001a111",
+    createdAt: "2024-01-10T14:00:00Z",
+    endTime: "2024-01-10T20:00:00Z",
+    latitude: 34.0522,
+    longitude: -118.2437,
+    notes: "Located near Grand Park.",
+    startTime: "2024-01-10T17:00:00Z"
+  })
+  menuItem1: menuItem_insert(data: {
+    id: "d3efg222-3f3g-4b4c-a4e5-9ee2c222c333",
+    vendorProfileId: "b1cde001-1d1e-4f2a-8b3c-7cc0a001a111",
+    category: "Pasta",
+    createdAt: "2024-01-03T09:00:00Z",
+    description: "Classic spaghetti with homemade marinara sauce.",
+    imageUrl: "https://tonystrattoria.com/spaghetti.jpg",
+    name: "Spaghetti Marinara",
+    price: 15.99
+  })
+  media1: media_insert(data: {
+    id: "e4fgh333-4g4h-4c5d-b5f6-a003d333d444",
+    vendorProfileId: "b1cde001-1d1e-4f2a-8b3c-7cc0a001a111",
+    caption: "Our signature dish!",
+    createdAt: "2024-01-04T13:00:00Z",
+    mediaType: "image",
+    url: "https://tonystrattoria.com/foodphoto1.jpg"
+  })
+}

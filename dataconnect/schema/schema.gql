@@ -1,0 +1,47 @@
+type User @table {
+  displayName: String!
+  createdAt: Timestamp!
+  userType: String!
+  email: String
+  photoUrl: String
+  bio: String
+}
+
+type VendorProfile @table {
+  user: User!
+  name: String!
+  cuisineType: String!
+  description: String!
+  createdAt: Timestamp!
+  phoneNumber: String
+  websiteUrl: String
+  instagramHandle: String
+}
+
+type VendorLocation @table {
+  vendorProfile: VendorProfile!
+  latitude: Float!
+  longitude: Float!
+  startTime: Timestamp!
+  endTime: Timestamp!
+  createdAt: Timestamp!
+  notes: String
+}
+
+type MenuItem @table {
+  vendorProfile: VendorProfile!
+  name: String!
+  price: Float!
+  createdAt: Timestamp!
+  description: String
+  category: String
+  imageUrl: String
+}
+
+type Media @table {
+  vendorProfile: VendorProfile!
+  url: String!
+  mediaType: String!
+  createdAt: Timestamp!
+  caption: String
+}
